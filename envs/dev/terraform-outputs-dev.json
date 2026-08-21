@@ -1,0 +1,76 @@
+{
+  "alb_controller_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::678419967559:role/chonhanh24h-dev-alb-controller"
+  },
+  "auth_service_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::678419967559:role/chonhanh24h-dev-auth-service"
+  },
+  "certificate_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:acm:ap-southeast-2:678419967559:certificate/3c1c1c16-18c9-4f53-9229-572e26d1c0d3"
+  },
+  "cluster_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "chonhanh24h-dev"
+  },
+  "core_service_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::678419967559:role/chonhanh24h-dev-core-service"
+  },
+  "ecr_repository_urls": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "api-gateway": "string",
+        "auth-service": "string",
+        "core-service": "string",
+        "notification-service": "string",
+        "post-service": "string",
+        "user-service": "string",
+        "web-chonhanh24h": "string"
+      }
+    ],
+    "value": {
+      "api-gateway": "678419967559.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/api-gateway",
+      "auth-service": "678419967559.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/auth-service",
+      "core-service": "678419967559.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/core-service",
+      "notification-service": "678419967559.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/notification-service",
+      "post-service": "678419967559.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/post-service",
+      "user-service": "678419967559.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/user-service",
+      "web-chonhanh24h": "678419967559.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/web-chonhanh24h"
+    }
+  },
+  "github_actions_ecr_push_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::678419967559:role/github-actions-ecr-push"
+  },
+  "notification_service_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::678419967559:role/chonhanh24h-dev-notification-service"
+  },
+  "post_images_bucket": {
+    "sensitive": false,
+    "type": "string",
+    "value": "chonhanh24h-dev-post-images"
+  },
+  "post_service_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::678419967559:role/chonhanh24h-dev-post-service"
+  },
+  "user_service_role_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::678419967559:role/chonhanh24h-dev-user-service"
+  }
+}
