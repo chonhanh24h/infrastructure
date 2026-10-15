@@ -5,7 +5,7 @@
     bucket         = "chonhanh24h-terraform-state-ACCOUNT_ID"
     key            = "prod/terraform.tfstate"
     region         = "ap-southeast-2"
-    dynamodb_table = "chonhanh24h-terraform-lock"
+    dynamodb_table = "chonhanh24h-terraform-lock-prod"
     encrypt        = true
   }
 }

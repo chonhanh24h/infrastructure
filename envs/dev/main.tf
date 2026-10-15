@@ -2,10 +2,10 @@ terraform {
   required_version = ">= 1.6"
   required_providers { aws = { source = "hashicorp/aws", version = "~> 5.0" } }
   backend "s3" {
-    bucket         = "chonhanh24h-terraform-state-678419967559"
+    bucket         = "chonhanh24h-terraform-state-v2"
     key            = "dev/terraform.tfstate"
     region         = "ap-southeast-2"
-    dynamodb_table = "chonhanh24h-terraform-lock"
+    dynamodb_table = "chonhanh24h-terraform-lock-dev"
     encrypt        = true
   }
 }
@@ -62,6 +62,9 @@ module "acm" {
   domain_name = var.domain_name
 }
 
+# Ban đầu sẽ comment phần route53 này tránh lỗi vì chưa có setup và config domain
+# Sau khi triển khai toàn bộ các phần trên xong 
+# thì giờ sẽ bỏ comment ra và chạy terraform apply để triển khai thêm phần route53 này để đỡ phải làm thủ công
 module "route53" {
   source      = "../../modules/route53"
   project     = var.project

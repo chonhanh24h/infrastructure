@@ -1,5 +1,5 @@
 ﻿resource "aws_s3_bucket" "post_images" {
-  bucket = "${var.project}-${var.environment}-post-images"
+  bucket = "${var.project}-${var.environment}-post-images-v2"
   tags = { 
     Purpose="post-images"
     Project=var.project
@@ -36,7 +36,7 @@ resource "aws_s3_bucket_cors_configuration" "post_images" {
   }
 }
 resource "aws_s3_bucket" "loki_logs" {
-  bucket = "${var.project}-${var.environment}-loki-logs"
+  bucket = "${var.project}-${var.environment}-loki-logs-v2"
   tags = { 
     Purpose="loki-logs"
     Project=var.project

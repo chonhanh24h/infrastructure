@@ -1,9 +1,3 @@
-﻿variable "region" {
-  type = string
-  default = "ap-southeast-2"
-}
-
-variable "project" {
-  type = string
-  default = "chonhanh24h"
-}
+﻿variable "region" { type = string }
+variable "project" { type = string }
+variable "environment" { type = string }
