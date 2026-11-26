@@ -8,10 +8,10 @@ provider "aws" { region = var.region }
 data "aws_caller_identity" "current" {}
 
 resource "aws_s3_bucket" "tf_state" {
-  bucket = "${var.project}-terraform-state-v2"
+  bucket = "${var.project}-terraform-state-v3"
   lifecycle { prevent_destroy = true }
   tags = {
-    Name    = "${var.project}-terraform-state-v2"
+    Name    = "${var.project}-terraform-state-v3"
     Project = var.project
   }
 }

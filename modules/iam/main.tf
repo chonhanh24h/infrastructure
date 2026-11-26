@@ -53,7 +53,7 @@ data "aws_iam_policy_document" "post_s3" {
   statement {
     effect    = "Allow"
     actions   = ["s3:PutObject", "s3:GetObject", "s3:DeleteObject", "s3:ListBucket"]
-    resources = ["arn:aws:s3:::${var.project}-${var.environment}-post-images-v2", "arn:aws:s3:::${var.project}-${var.environment}-post-images-v2*"]
+    resources = ["arn:aws:s3:::${var.project}-${var.environment}-post-images-v3", "arn:aws:s3:::${var.project}-${var.environment}-post-images-v3*"]
   }
 }
 resource "aws_iam_policy" "post_s3" {
