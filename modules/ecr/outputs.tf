@@ -1,4 +1,4 @@
-﻿output "repository_urls" {
+output "repository_urls" {
   value = { for k, v in aws_ecr_repository.services : k => v.repository_url }
 }
 output "registry_id" {

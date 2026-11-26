@@ -2,7 +2,7 @@ terraform {
   required_version = ">= 1.6"
   required_providers { aws = { source = "hashicorp/aws", version = "~> 5.0" } }
   backend "s3" {
-    bucket         = "chonhanh24h-terraform-state-v2"
+    bucket         = "chonhanh24h-terraform-state-v3"
     key            = "dev/terraform.tfstate"
     region         = "ap-southeast-2"
     dynamodb_table = "chonhanh24h-terraform-lock-dev"
@@ -33,6 +33,32 @@ module "eks" {
   node_min_size      = var.node_min_size
   node_max_size      = var.node_max_size
   node_desired_size  = var.node_desired_size
+
+  enable_spot_node_group = var.enable_spot_node_group
+}
+
+# Cost guardrail: email alerts at 80% actual and 100% forecast of the monthly budget
+resource "aws_budgets_budget" "monthly" {
+  count        = var.budget_email == "" ? 0 : 1
+  name         = "${var.project}-${var.environment}-monthly"
+  budget_type  = "COST"
+  limit_amount = tostring(var.monthly_budget_usd)
+  limit_unit   = "USD"
+  time_unit    = "MONTHLY"
+  notification {
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 80
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "ACTUAL"
+    subscriber_email_addresses = [var.budget_email]
+  }
+  notification {
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 100
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "FORECASTED"
+    subscriber_email_addresses = [var.budget_email]
+  }
 }
 module "ecr" {
   source      = "../../modules/ecr"
@@ -62,14 +88,15 @@ module "acm" {
   domain_name = var.domain_name
 }
 
-# Ban đầu sẽ comment phần route53 này tránh lỗi vì chưa có setup và config domain
-# Sau khi triển khai toàn bộ các phần trên xong 
-# thì giờ sẽ bỏ comment ra và chạy terraform apply để triển khai thêm phần route53 này để đỡ phải làm thủ công
+# Ban đầu giữ comment route53 này để tránh lỗi ALB chưa tồn tại khi khởi tạo hạ tầng.
+# Sau khi cài đặt AWS LB Controller và deploy các Ingress (với group.name: chonhanh24h-dev)
+# thì mở comment ra và chạy terraform apply:
 module "route53" {
   source      = "../../modules/route53"
   project     = var.project
   environment = var.environment
   domain_name = var.domain_name
+  single_alb  = true # 1 ALB dùng chung cho cả Web, API, Grafana, ArgoCD trên dev
 }
 
 output "cluster_name" { value = module.eks.cluster_name }

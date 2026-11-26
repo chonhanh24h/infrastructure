@@ -13,3 +13,16 @@ variable "node_desired_size" { type = number }
 variable "github_org" { type = string }
 
 
+variable "budget_email" {
+  type        = string
+  default     = ""
+  description = "Email for AWS Budget alerts; empty disables the budget"
+}
+variable "monthly_budget_usd" {
+  type    = number
+  default = 200
+}
+variable "enable_spot_node_group" {
+  type    = bool
+  default = false
+}

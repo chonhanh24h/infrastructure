@@ -1,8 +1,8 @@
-﻿terraform {
+terraform {
   required_version = ">= 1.6"
   required_providers { aws = { source = "hashicorp/aws", version = "~> 5.0" } }
   backend "s3" {
-    bucket         = "chonhanh24h-terraform-state-ACCOUNT_ID"
+    bucket         = "chonhanh24h-terraform-state-v3"
     key            = "prod/terraform.tfstate"
     region         = "ap-southeast-2"
     dynamodb_table = "chonhanh24h-terraform-lock-prod"
@@ -52,9 +52,20 @@ module "iam" {
   app_namespace="chonhanh24h-dev"
 }
 module "acm" {
-  source = "../../modules/acm"
-  project=var.project; environment=var.environment; domain_name=var.domain_name
+  source      = "../../modules/acm"
+  project     = var.project
+  environment = var.environment
+  domain_name = var.domain_name
 }
+
+# Sau khi deploy Ingress (group.name chonhanh24h-prod-public & chonhanh24h-prod-internal), mở comment để map DNS:
+# module "route53" {
+#   source      = "../../modules/route53"
+#   project     = var.project
+#   environment = var.environment
+#   domain_name = var.domain_name
+#   single_alb  = false # Tách thành 2 ALB: Public (Web, API) & Internal (Grafana, ArgoCD)
+# }
 output "cluster_name"                  { value = module.eks.cluster_name }
 output "ecr_repository_urls"           { value = module.ecr.repository_urls }
 output "redis_endpoint"                { value = module.elasticache.redis_primary_endpoint }

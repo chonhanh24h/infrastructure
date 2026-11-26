@@ -1,4 +1,4 @@
-﻿output "post_images_bucket" {
+output "post_images_bucket" {
   value = aws_s3_bucket.post_images.bucket
 }
 output "loki_logs_bucket" {

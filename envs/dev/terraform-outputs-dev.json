@@ -2,17 +2,17 @@
   "alb_controller_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::323708468331:role/chonhanh24h-dev-alb-controller"
+    "value": "arn:aws:iam::938206616645:role/chonhanh24h-dev-alb-controller"
   },
   "auth_service_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::323708468331:role/chonhanh24h-dev-auth-service"
+    "value": "arn:aws:iam::938206616645:role/chonhanh24h-dev-auth-service"
   },
   "certificate_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:acm:ap-southeast-2:323708468331:certificate/f8406102-cd9d-484e-a772-dce558ac7180"
+    "value": "arn:aws:acm:ap-southeast-2:938206616645:certificate/fa28cb7f-d450-4a47-aab7-946959fe257b"
   },
   "cluster_name": {
     "sensitive": false,
@@ -22,7 +22,7 @@
   "core_service_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::323708468331:role/chonhanh24h-dev-core-service"
+    "value": "arn:aws:iam::938206616645:role/chonhanh24h-dev-core-service"
   },
   "ecr_repository_urls": {
     "sensitive": false,
@@ -39,38 +39,38 @@
       }
     ],
     "value": {
-      "api-gateway": "323708468331.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/api-gateway",
-      "auth-service": "323708468331.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/auth-service",
-      "core-service": "323708468331.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/core-service",
-      "notification-service": "323708468331.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/notification-service",
-      "post-service": "323708468331.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/post-service",
-      "user-service": "323708468331.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/user-service",
-      "web-chonhanh24h": "323708468331.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/web-chonhanh24h"
+      "api-gateway": "938206616645.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/api-gateway",
+      "auth-service": "938206616645.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/auth-service",
+      "core-service": "938206616645.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/core-service",
+      "notification-service": "938206616645.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/notification-service",
+      "post-service": "938206616645.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/post-service",
+      "user-service": "938206616645.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/user-service",
+      "web-chonhanh24h": "938206616645.dkr.ecr.ap-southeast-2.amazonaws.com/chonhanh24h/web-chonhanh24h"
     }
   },
   "github_actions_ecr_push_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::323708468331:role/github-actions-ecr-push"
+    "value": "arn:aws:iam::938206616645:role/github-actions-ecr-push"
   },
   "notification_service_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::323708468331:role/chonhanh24h-dev-notification-service"
+    "value": "arn:aws:iam::938206616645:role/chonhanh24h-dev-notification-service"
   },
   "post_images_bucket": {
     "sensitive": false,
     "type": "string",
-    "value": "chonhanh24h-dev-post-images-v2"
+    "value": "chonhanh24h-dev-post-images-v3"
   },
   "post_service_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::323708468331:role/chonhanh24h-dev-post-service"
+    "value": "arn:aws:iam::938206616645:role/chonhanh24h-dev-post-service"
   },
   "user_service_role_arn": {
     "sensitive": false,
     "type": "string",
-    "value": "arn:aws:iam::323708468331:role/chonhanh24h-dev-user-service"
+    "value": "arn:aws:iam::938206616645:role/chonhanh24h-dev-user-service"
   }
 }
